@@ -14,7 +14,9 @@ Support for Intel Macs, Windows, and Linux is planned for a later release.
 
 ## Install Lyrikr Studio
 
-1. Open the latest release and download the `Lyrikr Studio_1.7.6_aarch64.dmg` asset.
+**Latest app version:** [v2.0.4](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) · [Download Lyrikr.Studio_2.0.4_aarch64.dmg](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.0.4/Lyrikr.Studio_2.0.4_aarch64.dmg)
+
+1. Open the [Lyrikr Studio v2.0.4 release](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) and download `Lyrikr.Studio_2.0.4_aarch64.dmg`.
 2. Open the downloaded DMG.
 3. Drag **Lyrikr Studio** to the **Applications** folder.
 4. Open the app from Applications.
@@ -27,7 +29,7 @@ These releases are currently **not notarized by Apple and do not have a Develope
 
 #### 1. Try the macOS approval option first
 
-1. Download the DMG only from [this repository's official releases](https://github.com/slinkysloperatjohn-source/lyrikr-studio-releases/releases). If a checksum is provided, verify it as described below.
+1. Download the DMG only from [this repository's official releases](https://github.com/wlknbrch/lyrikr-studio-releases/releases). Verify the SHA-256 checksum as described below.
 2. Copy **Lyrikr Studio.app** to **Applications** and eject the DMG. Work with the installed copy, not the app inside the disk image.
 3. Try opening the installed app once. Dismiss the warning without moving the app to Trash.
 4. Open **System Settings → Privacy & Security**, scroll to **Security**, and select **Open Anyway** for Lyrikr Studio, if available. In German macOS this is **Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen**.
@@ -64,7 +66,7 @@ This removes the download quarantine attribute **only from this app bundle**, re
 - **Different installation location:** Change the `APP="..."` line to the actual path of the installed `.app`. Keep the quotation marks, especially if the path contains spaces.
 - **Permission denied / Operation not permitted:** Make sure the app is closed and you are modifying the copy in Applications, not the read-only DMG. If the copy belongs to an administrator, an administrator can run the same `xattr` and `codesign --force ...` commands with `sudo` before each command, using the same quoted app path. Terminal does not display characters while an administrator password is entered.
 - **Developer tools requested:** If macOS requests Command Line Tools when running `codesign`, install the free tools with `xcode-select --install`, finish the installation, and rerun the block. A paid developer membership is not required.
-- **Signing or verification fails:** Stop and retain the exact Terminal error. Download a fresh copy from the official release and try again. If it still fails, [open an issue](https://github.com/slinkysloperatjohn-source/lyrikr-studio-releases/issues) with your macOS version, app version, and error. Recursive `--deep` signing is a local repair fallback; some bundled components may require a corrected release. A valid local signature does not guarantee that every runtime component will start.
+- **Signing or verification fails:** Stop and retain the exact Terminal error. Download a fresh copy from the official release and try again. If it still fails, [open an issue](https://github.com/wlknbrch/lyrikr-studio-releases/issues) with your macOS version, app version, and error. Recursive `--deep` signing is a local repair fallback; some bundled components may require a corrected release. A valid local signature does not guarantee that every runtime component will start.
 - **After an update or reinstall:** The replacement app may need these steps again. They affect the installed app bundle, not your projects, models, or files in Application Support.
 
 See [Apple's instructions for opening an unnotarized app](https://support.apple.com/en-us/102445).
@@ -73,7 +75,9 @@ See [Apple's instructions for opening an unnotarized app](https://support.apple.
 
 Lyrikr Studio uses a managed local runtime for analysis and export. It contains the local processing tools required for audio extraction, vocal separation, transcription, alignment, and rendering.
 
-On first launch, Lyrikr Studio checks whether that runtime is available. If it is missing, choose **Set Up Local Runtime** in the app. The app downloads and installs the matching runtime automatically; you do **not** need to unpack the runtime archive manually.
+On first launch, Lyrikr Studio checks whether that runtime is available. If it is missing, choose **Set Up Local Runtime** in the app. The app is designed to download and install the matching runtime automatically; you do **not** normally need to unpack the runtime archive manually.
+
+The current matching runtime is **v2.0.4**, published separately under [Lyrikr Studio Runtime](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/arm64-runtime). The release asset is [`lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/arm64-runtime/lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz). If runtime setup fails, check that you are using the matching version and include the runtime setup error when [reporting an issue](https://github.com/wlknbrch/lyrikr-studio-releases/issues).
 
 The managed runtime is installed here:
 
@@ -85,18 +89,37 @@ The runtime and processing stay on your Mac. Some optional AI model weights may 
 
 ## Included assets
 
-A macOS release can contain two related assets:
+The macOS application and its matching local runtime are published as **separate GitHub releases**:
 
-| Asset | Purpose |
+| Asset | Release | Purpose |
+| --- | --- | --- |
+| [`Lyrikr.Studio_2.0.4_aarch64.dmg`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.0.4/Lyrikr.Studio_2.0.4_aarch64.dmg) | [v2.0.4](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) | Desktop installer for Apple Silicon Macs. |
+| [`lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/arm64-runtime/lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz) | [arm64-runtime](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/arm64-runtime) (runtime v2.0.4) | Local processing runtime normally installed by the app during setup. |
+
+### Verify download integrity (SHA-256)
+
+GitHub provides these SHA-256 digests for the published assets:
+
+| Asset | SHA-256 |
 | --- | --- |
-| `Lyrikr Studio_1.7.6_aarch64.dmg` | The desktop application installer for Apple Silicon Macs. |
-| `lyrikr-runtime-darwin-aarch64-v1.7.6.tar.gz` | The local processing runtime downloaded by the app during first-time setup. End users normally do not install this manually. |
+| `Lyrikr.Studio_2.0.4_aarch64.dmg` | `e532d47e917d83d9a3831670fad66710a91bb7ab8d111918b6d8ed770e7fb760` |
+| `lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz` | `d7983a16ea9ab0e69b9716872343587975295c5ed1fe72db0e56a3911a2797a1` |
 
-If a SHA-256 checksum file is attached to a release, verify the downloaded asset before opening it:
+In Terminal, navigate to the directory containing the downloaded asset and run the matching check:
+
+**Application installer:**
 
 ```bash
-shasum -a 256 "Lyrikr Studio_1.7.6_aarch64.dmg"
+echo 'e532d47e917d83d9a3831670fad66710a91bb7ab8d111918b6d8ed770e7fb760  Lyrikr.Studio_2.0.4_aarch64.dmg' | shasum -a 256 -c -
 ```
+
+**Runtime archive (only if downloaded manually):**
+
+```bash
+echo 'd7983a16ea9ab0e69b9716872343587975295c5ed1fe72db0e56a3911a2797a1  lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz' | shasum -a 256 -c -
+```
+
+The check should report `OK`. A matching checksum verifies file integrity against the asset published on GitHub, but does not establish publisher identity or replace Apple's notarization checks.
 
 ## Responsible use
 
