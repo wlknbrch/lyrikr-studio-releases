@@ -8,15 +8,23 @@ Lyrikr Studio brings media ingest, lyric alignment, a timeline editor, typograph
 
 ## Current platform
 
-The current experimental release supports **macOS on Apple Silicon** only (M-series Macs).
+The current experimental release supports **macOS on Apple Silicon** only (M-series Macs). The managed runtime for local analysis and export requires **macOS 26 or later**.
 
 Support for Intel Macs, Windows, and Linux is planned for a later release.
 
+## What's new in 2.3.2
+
+- Move captions with **M** and resize them with **S**. Gold guides show when a clip or word snaps to the horizontal or vertical center. Hold **Option** to move freely. **Esc** cancels a drag and exits the tool.
+- Set the preview format directly and check text placement with social platform overlays.
+- Explore 16 new templates and six additional typefaces. Start from scratch or edit a preset without leaving your project behind.
+- Choose voice material and analysis quality in Quick Transcribe.
+- See missing or changed files in the Media panel and relink them without rebuilding the timeline.
+
 ## Install Lyrikr Studio
 
-**Latest app version:** [v2.0.4](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) · [Download Lyrikr.Studio_2.0.4_aarch64.dmg](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.0.4/Lyrikr.Studio_2.0.4_aarch64.dmg)
+**Latest app version:** [v2.3.2](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.3.2) · [Download Lyrikr.Studio_2.3.2_aarch64.dmg](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.3.2/Lyrikr.Studio_2.3.2_aarch64.dmg)
 
-1. Open the [Lyrikr Studio v2.0.4 release](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) and download `Lyrikr.Studio_2.0.4_aarch64.dmg`.
+1. Open the [Lyrikr Studio v2.3.2 release](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.3.2) and download `Lyrikr.Studio_2.3.2_aarch64.dmg`.
 2. Open the downloaded DMG.
 3. Drag **Lyrikr Studio** to the **Applications** folder.
 4. Open the app from Applications.
@@ -75,14 +83,14 @@ See [Apple's instructions for opening an unnotarized app](https://support.apple.
 
 Lyrikr Studio uses a managed local runtime for analysis and export. It contains the local processing tools required for audio extraction, vocal separation, transcription, alignment, and rendering.
 
-On first launch, Lyrikr Studio checks whether that runtime is available. If it is missing, choose **Set Up Local Runtime** in the app. The app is designed to download and install the matching runtime automatically; you do **not** normally need to unpack the runtime archive manually.
+On first launch, Lyrikr Studio checks your local setup. If your runtime already works, no reinstallation is necessary. Otherwise choose **Setup Runtime** and then **Install Runtime**. If you have the matching archive or a compatible local environment, choose **Install from Archive…** or **Use Existing Folder…** instead.
 
-The current matching runtime is **v2.0.4**, published separately under [Lyrikr Studio Runtime](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/arm64-runtime). The release asset is [`lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/arm64-runtime/lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz). If runtime setup fails, check that you are using the matching version and include the runtime setup error when [reporting an issue](https://github.com/wlknbrch/lyrikr-studio-releases/issues).
+The app and runtime have independent versions. Lyrikr Studio **v2.3.2** uses runtime **v2.0.4**, published separately under [Lyrikr Studio Runtime](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/arm64-runtime). The release asset is [`lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/arm64-runtime/lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz). If runtime setup fails, check that you are using the matching version and include the runtime setup error when [reporting an issue](https://github.com/wlknbrch/lyrikr-studio-releases/issues).
 
 The managed runtime is installed here:
 
 ```text
-~/Library/Application Support/Lyrikr Studio/runtime-managed/current
+~/Library/Application Support/studio.lyrikr.app/runtime/darwin/aarch64/current
 ```
 
 The runtime and processing stay on your Mac. Some optional AI model weights may download on demand when you explicitly choose a feature that needs them.
@@ -93,7 +101,7 @@ The macOS application and its matching local runtime are published as **separate
 
 | Asset | Release | Purpose |
 | --- | --- | --- |
-| [`Lyrikr.Studio_2.0.4_aarch64.dmg`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.0.4/Lyrikr.Studio_2.0.4_aarch64.dmg) | [v2.0.4](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.0.4) | Desktop installer for Apple Silicon Macs. |
+| [`Lyrikr.Studio_2.3.2_aarch64.dmg`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/v2.3.2/Lyrikr.Studio_2.3.2_aarch64.dmg) | [v2.3.2](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/v2.3.2) | Desktop installer for Apple Silicon Macs. |
 | [`lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz`](https://github.com/wlknbrch/lyrikr-studio-releases/releases/download/arm64-runtime/lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz) | [arm64-runtime](https://github.com/wlknbrch/lyrikr-studio-releases/releases/tag/arm64-runtime) (runtime v2.0.4) | Local processing runtime normally installed by the app during setup. |
 
 ### Verify download integrity (SHA-256)
@@ -102,7 +110,7 @@ GitHub provides these SHA-256 digests for the published assets:
 
 | Asset | SHA-256 |
 | --- | --- |
-| `Lyrikr.Studio_2.0.4_aarch64.dmg` | `e532d47e917d83d9a3831670fad66710a91bb7ab8d111918b6d8ed770e7fb760` |
+| `Lyrikr.Studio_2.3.2_aarch64.dmg` | `478494ead4794e10d3ff68bb851237dd0b0147679f3f23b0b1b293e3a43edf05` |
 | `lyrikr-runtime-darwin-aarch64-v2.0.4.tar.gz` | `d7983a16ea9ab0e69b9716872343587975295c5ed1fe72db0e56a3911a2797a1` |
 
 In Terminal, navigate to the directory containing the downloaded asset and run the matching check:
@@ -110,7 +118,7 @@ In Terminal, navigate to the directory containing the downloaded asset and run t
 **Application installer:**
 
 ```bash
-echo 'e532d47e917d83d9a3831670fad66710a91bb7ab8d111918b6d8ed770e7fb760  Lyrikr.Studio_2.0.4_aarch64.dmg' | shasum -a 256 -c -
+echo '478494ead4794e10d3ff68bb851237dd0b0147679f3f23b0b1b293e3a43edf05  Lyrikr.Studio_2.3.2_aarch64.dmg' | shasum -a 256 -c -
 ```
 
 **Runtime archive (only if downloaded manually):**
